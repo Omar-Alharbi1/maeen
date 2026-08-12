@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #12211d;
+  --color-oasis-950: #08211c;
+  --color-oasis-900: #0d332c;
+  --color-oasis-800: #124a3f;
+  --color-oasis-700: #17624f;
+  --color-oasis-600: #1c7a62;
+  --color-oasis-500: #249177;
+  --color-sand-50: #faf7f0;
+  --color-sand-100: #f4eee0;
+  --color-sand-200: #e9dfc7;
+  --color-gold-600: #a97a2f;
+  --color-gold-500: #c2933f;
+  --color-gold-400: #d6ad63;
+  --color-line: rgba(18, 33, 29, 0.1);
+  --font-display: var(--font-almarai);
+  --font-body: var(--font-plex-arabic);
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-oasis-950: var(--color-oasis-950);
+  --color-oasis-900: var(--color-oasis-900);
+  --color-oasis-800: var(--color-oasis-800);
+  --color-oasis-700: var(--color-oasis-700);
+  --color-oasis-600: var(--color-oasis-600);
+  --color-oasis-500: var(--color-oasis-500);
+  --color-sand-50: var(--color-sand-50);
+  --color-sand-100: var(--color-sand-100);
+  --color-sand-200: var(--color-sand-200);
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-400: var(--color-gold-400);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sand-50);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+/* subtle topographic flow texture used behind the hero */
+.flow-field {
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(36, 145, 119, 0.16) 0, transparent 45%),
+    radial-gradient(circle at 88% 10%, rgba(194, 147, 63, 0.14) 0, transparent 40%),
+    repeating-linear-gradient(
+      100deg,
+      rgba(18, 33, 29, 0.05) 0px,
+      rgba(18, 33, 29, 0.05) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+}
+
+::selection {
+  background: var(--color-oasis-600);
+  color: var(--color-sand-50);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oasis-600);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
